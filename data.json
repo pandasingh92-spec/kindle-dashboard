@@ -1,0 +1,171 @@
+{
+ "weather": {
+  "temp": 23,
+  "feels": 24,
+  "humidity": 56,
+  "wind": 2,
+  "code": 0,
+  "text": "Clear",
+  "max": 23,
+  "min": 10,
+  "rain": 0,
+  "sunrise": "07:08",
+  "sunset": "17:28",
+  "hours": [
+   {
+    "hour": 14,
+    "temp": 23,
+    "code": 0
+   },
+   {
+    "hour": 15,
+    "temp": 23,
+    "code": 0
+   },
+   {
+    "hour": 16,
+    "temp": 22,
+    "code": 0
+   },
+   {
+    "hour": 17,
+    "temp": 19,
+    "code": 0
+   },
+   {
+    "hour": 18,
+    "temp": 18,
+    "code": 0
+   },
+   {
+    "hour": 19,
+    "temp": 17,
+    "code": 2
+   },
+   {
+    "hour": 20,
+    "temp": 16,
+    "code": 2
+   },
+   {
+    "hour": 21,
+    "temp": 15,
+    "code": 1
+   },
+   {
+    "hour": 22,
+    "temp": 14,
+    "code": 1
+   },
+   {
+    "hour": 23,
+    "temp": 13,
+    "code": 1
+   },
+   {
+    "hour": 0,
+    "temp": 13,
+    "code": 1
+   },
+   {
+    "hour": 1,
+    "temp": 12,
+    "code": 0
+   }
+  ],
+  "days": [
+   {
+    "day": "Wed",
+    "code": 45,
+    "max": 23,
+    "min": 11,
+    "rain": 0
+   },
+   {
+    "day": "Thu",
+    "code": 1,
+    "max": 23,
+    "min": 11,
+    "rain": 0
+   },
+   {
+    "day": "Fri",
+    "code": 0,
+    "max": 25,
+    "min": 13,
+    "rain": 2
+   },
+   {
+    "day": "Sat",
+    "code": 3,
+    "max": 24,
+    "min": 14,
+    "rain": 0
+   }
+  ],
+  "pm25": 77,
+  "pm25_band": "Moderate"
+ },
+ "news": [
+  [
+   "India and politics",
+   [
+    {
+     "title": "Parliament Winter Session LIVE: Rijiju says Opposition 'trying to run away from discussion', as members protest over tribal rights issues",
+     "summary": "Kharge accuses V-P of acting like 'volunteer of RSS' in Rajya Sabha; Lok Sabha Speaker chairs meeting between Govt, Oppn to break deadlock",
+     "image": ""
+    },
+    {
+     "title": "NHRC Full Commission sets aside order on children’s participation in Christmas celebrations",
+     "summary": "The Full Commission Bench overturns the December 11 order directing States and Union Territories to ensure that non-Christian children are not compelled to participate in Christmas celebrations without parental consent",
+     "image": "https://th-i.thgim.com/public/incoming/rnfbc0/article71844172.ece/alternates/LANDSCAPE_1200/NKV-NHRC.jpg"
+    },
+    {
+     "title": "Students perform Dhimsa as RTC bus returns to Anakapalli tribal village after a decade",
+     "summary": "Students of Kalyanapulova had travelled nearly 13 km a day in jeeps, autorickshaws and lifts from locals",
+     "image": "https://th-i.thgim.com/public/news/national/andhra-pradesh/fvjm8o/article71844301.ece/alternates/LANDSCAPE_1200/Dhimsa.jpeg"
+    },
+    {
+     "title": "Home Ministry bars foreigners/OCIs from taking part in anti-government protests",
+     "summary": "The Ministry also introduces stringent provisions prohibiting individuals from knowingly employing or providing accommodation to illegal migrants",
+     "image": "https://th-i.thgim.com/public/incoming/kezces/article71842808.ece/alternates/LANDSCAPE_1200/TH20-Kallol-PolGINGMI27B.3.jpg.jpg"
+    },
+    {
+     "title": "Supreme Court gets two new judges, reaches full sanctioned strength of 38",
+     "summary": "Justices Ashwani Kumar Mishra and K.M. Nataraj take oath; both are in line to become Chief Justices of India",
+     "image": "https://th-i.thgim.com/public/incoming/1sizen/article71844073.ece/alternates/LANDSCAPE_1200/BeFunky-collage%201.jpg"
+    },
+    {
+     "title": "Fisherfolk protest eviction at Mumbai’s CSM fish market over relocation plan",
+     "summary": "The outrage was triggered after BMC sent the eviction notice on December 17, asking hundreds of fisherfolk and wholesale fish traders to vacate the market by December 20",
+     "image": "https://th-i.thgim.com/public/news/national/4xvdfu/article71844298.ece/alternates/LANDSCAPE_1200/Adi%20with%20Koli%20women.jpg"
+    }
+   ]
+  ],
+  [
+   "PIB",
+   []
+  ],
+  [
+   "World",
+   [
+    {
+     "title": "U.S. lawmakers pass chip export restrictions aimed at China",
+     "summary": "The export controls come in the wake of a scandal at artificial intelligence giant Nvidia after its CEO, Jensen Huang, had an affair with a woman accused of being a Chinese spy who circumvented existing export bans",
+     "image": "https://th-i.thgim.com/public/incoming/p4eq7u/article71844162.ece/alternates/LANDSCAPE_1200/2026-12-21T110033Z_1457852287_RC295PAZ9GYP_RTRMADP_3_NVIDIA-CEO-INVESTORS.JPG"
+    },
+    {
+     "title": "Who is Catherine Pollard, the UN’s interim chief?",
+     "summary": "On December 21, the UN Security Council recommended veteran UN official Catherine Pollard of Guyana as caretaker Secretary-General after its five permanent members failed to agree on a permanent successor to António Gute",
+     "image": "https://th-i.thgim.com/public/incoming/tvmktm/article71844116.ece/alternates/LANDSCAPE_1200/Nobel%20prize%20medicin%201.png"
+    },
+    {
+     "title": "China calls new U.S. chip export restrictions ‘egregious’",
+     "summary": "U.S. lawmakers unanimously passed legislation on Monday (December 21, 2026) aimed at tightening restrictions on semiconductor chips",
+     "image": "https://th-i.thgim.com/public/news/international/s5wf5s/article71844104.ece/alternates/LANDSCAPE_1200/ChinaUS.jpg"
+    }
+   ]
+  ]
+ ],
+ "updated": "2026-12-22T14:19:05.025825+05:30"
+}

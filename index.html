@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="900">
+<title>Kindle dashboard</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fff; color: #000; height: 100%; }
+  body { font-family: Helvetica, Arial, sans-serif; font-size: 13px; line-height: 1.22; }
+  @media (min-width: 950px)  { body { font-size: 16px; } }
+  @media (min-width: 1300px) { body { font-size: 22px; } }
+  table.layout { width: 100%; height: 100%; border-collapse: collapse; }
+  table.layout > tbody > tr > td { vertical-align: top; padding: 0.7em 0.9em; }
+  td.main { width: 58%; border-right: 4px solid #000; font-size: 1.12em; }
+  td.side { width: 42%; }
+  /* Clock */
+  .clock { font-size: 9em; font-weight: bold; line-height: 0.95; letter-spacing: -0.03em; }
+  .clock small { font-size: 0.3em; letter-spacing: 0; }
+  .date { font-size: 1.5em; font-weight: bold; margin: 0.15em 0 0.5em; padding-bottom: 0.35em; border-bottom: 3px solid #000; }
+  /* Weather + calendar side by side */
+  table.pair { width: 100%; border-collapse: collapse; }
+  table.pair td { vertical-align: top; padding: 0; }
+  td.wcell { width: 55%; padding-right: 0.8em !important; }
+  td.ccell { width: 45%; padding-left: 0.8em !important; border-left: 2px solid #000; }
+  .label { font-size: 0.75em; font-weight: bold; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.3em; }
+  table.wx { border-collapse: collapse; width: 100%; }
+  table.wx td { vertical-align: middle; padding: 0 0.3em 0 0; }
+  .wicon svg { width: 3.6em; height: 3.6em; display: block; }
+  .temp { font-size: 3.2em; font-weight: bold; line-height: 1; }
+  .wtext { font-weight: bold; }
+  .wside { font-size: 0.8em; text-align: right; }
+  svg.chart { width: 100%; height: 7em; display: block; margin-top: 0.4em; }
+  .pm { font-size: 0.9em; margin-top: 0.3em; }
+  .pmbar { position: relative; height: 0.7em; border: 2px solid #000; margin-top: 0.25em; }
+  .pmfill { height: 100%; background: #000; }
+  .tick { position: absolute; top: -0.25em; width: 2px; height: 1.2em; background: #000; }
+  table.days { width: 100%; border-collapse: collapse; margin-top: 0.6em; border-top: 2px solid #000; }
+  table.days td { width: 25%; text-align: center; padding-top: 0.3em; }
+  table.days svg { width: 2.2em; height: 2.2em; }
+  .dn { font-weight: bold; }
+  .dt { font-size: 0.95em; }
+  .dr { font-size: 0.75em; }
+  .month { font-weight: bold; font-size: 1.1em; margin-bottom: 0.2em; }
+  table.cal { width: 100%; border-collapse: collapse; text-align: center; }
+  table.cal th { font-size: 0.75em; padding: 0.15em 0; border-bottom: 2px solid #000; }
+  table.cal td { padding: 0.42em 0; font-size: 1.1em; }
+  table.cal td.we { color: #555; }
+  table.cal td.today { background: #000; color: #fff; font-weight: bold; }
+  .events { font-size: 0.85em; margin-top: 0.4em; border-top: 2px solid #000; padding-top: 0.3em; }
+  .events div { margin-bottom: 0.15em; }
+  /* News panel */
+  .sec { font-size: 0.75em; font-weight: bold; letter-spacing: 0.1em; text-transform: uppercase; background: #000; color: #fff; padding: 0.2em 0.4em; margin: 0.4em 0 0.3em; }
+  .sec:first-child { margin-top: 0; }
+  .lead { margin-bottom: 0.4em; padding-bottom: 0.4em; border-bottom: 2px solid #000; }
+  .lead img { width: 100%; height: 9em; display: block; object-fit: cover; margin-bottom: 0.3em; }
+  .lt { font-size: 1.15em; font-weight: bold; }
+  .ls { font-size: 0.82em; margin-top: 0.15em; }
+  .item { font-size: 0.92em; padding: 0.22em 0; border-bottom: 1px solid #000; }
+  .foot { font-size: 0.7em; margin-top: 0.5em; }
+  .foot a { color: #000; }
+  /* Kindle held upright: stack the panels. */
+  @media (max-aspect-ratio: 1/1) {
+    td.main, td.side { display: block; width: auto; border-right: none; }
+    td.main { border-bottom: 4px solid #000; }
+  }
+  body.png .clock { font-size: 3em; }
+  body.png .foot a, body.png #stale { display: none; }
+</style>
+</head>
+<body class="web">
+<table class="layout"><tr>
+  <td class="main">
+    <div class="clock" id="clock">2:19 <small>PM</small></div>
+    <div class="date" id="date">Tuesday, 22 December 2026</div>
+    <table class="pair"><tr>
+      <td class="wcell"><div class="label">Weather &middot; Noida</div><table class="wx"><tr><td class="wicon"><svg width="92" height="92" viewBox="0 0 64 64"><circle cx="32" cy="32" r="12" fill="#000"/><line x1="32" y1="6" x2="32" y2="14" stroke="#000" stroke-width="4" transform="rotate(0 32 32)"/><line x1="32" y1="6" x2="32" y2="14" stroke="#000" stroke-width="4" transform="rotate(45 32 32)"/><line x1="32" y1="6" x2="32" y2="14" stroke="#000" stroke-width="4" transform="rotate(90 32 32)"/><line x1="32" y1="6" x2="32" y2="14" stroke="#000" stroke-width="4" transform="rotate(135 32 32)"/><line x1="32" y1="6" x2="32" y2="14" stroke="#000" stroke-width="4" transform="rotate(180 32 32)"/><line x1="32" y1="6" x2="32" y2="14" stroke="#000" stroke-width="4" transform="rotate(225 32 32)"/><line x1="32" y1="6" x2="32" y2="14" stroke="#000" stroke-width="4" transform="rotate(270 32 32)"/><line x1="32" y1="6" x2="32" y2="14" stroke="#000" stroke-width="4" transform="rotate(315 32 32)"/></svg></td><td><div class="temp">23°</div><div class="wtext">Clear</div></td><td class="wside">High 23° &middot; Low 10°<br>Rain 0% &middot; Feels 24°<br>Sunrise 07:08 &middot; Sunset 17:28</td></tr></table><svg class="chart" viewBox="-8 0 616 150" preserveAspectRatio="none"><polyline points="0,34 55,34 109,42 164,65 218,73 273,81 327,89 382,97 436,104 491,112 545,112 600,120" fill="none" stroke="#000" stroke-width="4"/><circle cx="0" cy="34" r="5" fill="#000"/><text x="0" y="24" text-anchor="start" font-size="22" font-weight="bold">23°</text><text x="0" y="146" text-anchor="start" font-size="20">2p</text><circle cx="109" cy="42" r="5" fill="#000"/><text x="109" y="32" text-anchor="middle" font-size="22" font-weight="bold">22°</text><text x="109" y="146" text-anchor="middle" font-size="20">4p</text><circle cx="218" cy="73" r="5" fill="#000"/><text x="218" y="63" text-anchor="middle" font-size="22" font-weight="bold">18°</text><text x="218" y="146" text-anchor="middle" font-size="20">6p</text><circle cx="327" cy="89" r="5" fill="#000"/><text x="327" y="79" text-anchor="middle" font-size="22" font-weight="bold">16°</text><text x="327" y="146" text-anchor="middle" font-size="20">8p</text><circle cx="436" cy="104" r="5" fill="#000"/><text x="436" y="94" text-anchor="middle" font-size="22" font-weight="bold">14°</text><text x="436" y="146" text-anchor="middle" font-size="20">10p</text><circle cx="545" cy="112" r="5" fill="#000"/><text x="545" y="102" text-anchor="middle" font-size="22" font-weight="bold">13°</text><text x="545" y="146" text-anchor="middle" font-size="20">12a</text><circle cx="600" cy="120" r="5" fill="#000"/><text x="600" y="110" text-anchor="end" font-size="22" font-weight="bold">12°</text><text x="600" y="146" text-anchor="end" font-size="20">1a</text></svg><div class="pm">Air: PM2.5 <b>77</b> &middot; <b>Moderate</b><div class="pmbar"><div class="pmfill" style="width:25.7%"></div><span class="tick" style="left:10.0%"></span><span class="tick" style="left:20.0%"></span><span class="tick" style="left:30.0%"></span><span class="tick" style="left:40.0%"></span><span class="tick" style="left:83.3%"></span></div></div><table class="days"><tr><td><div class="dn">Wed</div><svg width="48" height="48" viewBox="0 0 64 64"><line x1="10" y1="22" x2="54" y2="22" stroke="#000" stroke-width="4"/><line x1="10" y1="32" x2="54" y2="32" stroke="#000" stroke-width="4"/><line x1="10" y1="42" x2="54" y2="42" stroke="#000" stroke-width="4"/><line x1="10" y1="52" x2="54" y2="52" stroke="#000" stroke-width="4"/></svg><div class="dt"><b>23°</b> 11°</div><div class="dr">rain 0%</div></td><td><div class="dn">Thu</div><svg width="48" height="48" viewBox="0 0 64 64"><circle cx="32" cy="32" r="12" fill="#000"/><line x1="32" y1="6" x2="32" y2="14" stroke="#000" stroke-width="4" transform="rotate(0 32 32)"/><line x1="32" y1="6" x2="32" y2="14" stroke="#000" stroke-width="4" transform="rotate(45 32 32)"/><line x1="32" y1="6" x2="32" y2="14" stroke="#000" stroke-width="4" transform="rotate(90 32 32)"/><line x1="32" y1="6" x2="32" y2="14" stroke="#000" stroke-width="4" transform="rotate(135 32 32)"/><line x1="32" y1="6" x2="32" y2="14" stroke="#000" stroke-width="4" transform="rotate(180 32 32)"/><line x1="32" y1="6" x2="32" y2="14" stroke="#000" stroke-width="4" transform="rotate(225 32 32)"/><line x1="32" y1="6" x2="32" y2="14" stroke="#000" stroke-width="4" transform="rotate(270 32 32)"/><line x1="32" y1="6" x2="32" y2="14" stroke="#000" stroke-width="4" transform="rotate(315 32 32)"/></svg><div class="dt"><b>23°</b> 11°</div><div class="dr">rain 0%</div></td><td><div class="dn">Fri</div><svg width="48" height="48" viewBox="0 0 64 64"><circle cx="32" cy="32" r="12" fill="#000"/><line x1="32" y1="6" x2="32" y2="14" stroke="#000" stroke-width="4" transform="rotate(0 32 32)"/><line x1="32" y1="6" x2="32" y2="14" stroke="#000" stroke-width="4" transform="rotate(45 32 32)"/><line x1="32" y1="6" x2="32" y2="14" stroke="#000" stroke-width="4" transform="rotate(90 32 32)"/><line x1="32" y1="6" x2="32" y2="14" stroke="#000" stroke-width="4" transform="rotate(135 32 32)"/><line x1="32" y1="6" x2="32" y2="14" stroke="#000" stroke-width="4" transform="rotate(180 32 32)"/><line x1="32" y1="6" x2="32" y2="14" stroke="#000" stroke-width="4" transform="rotate(225 32 32)"/><line x1="32" y1="6" x2="32" y2="14" stroke="#000" stroke-width="4" transform="rotate(270 32 32)"/><line x1="32" y1="6" x2="32" y2="14" stroke="#000" stroke-width="4" transform="rotate(315 32 32)"/></svg><div class="dt"><b>25°</b> 13°</div><div class="dr">rain 2%</div></td><td><div class="dn">Sat</div><svg width="48" height="48" viewBox="0 0 64 64"><path d="M18 46 h30 a10 10 0 0 0 0-20 a14 14 0 0 0-26-4 a10 10 0 0 0-4 24z" fill="#fff" stroke="#000" stroke-width="4"/></svg><div class="dt"><b>24°</b> 14°</div><div class="dr">rain 0%</div></td></tr></table></td>
+      <td class="ccell"><div class="label">Calendar</div><div class="month">December 2026</div><table class="cal"><tr><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th><th>S</th></tr><tr><td class=""></td><td class="">1</td><td class="">2</td><td class="">3</td><td class="">4</td><td class="we">5</td><td class="we">6</td></tr><tr><td class="">7</td><td class="">8</td><td class="">9</td><td class="">10</td><td class="">11</td><td class="we">12</td><td class="we">13</td></tr><tr><td class="">14</td><td class="">15</td><td class="">16</td><td class="">17</td><td class="">18</td><td class="we">19</td><td class="we">20</td></tr><tr><td class="">21</td><td class="today">22</td><td class="">23</td><td class="">24</td><td class="">25</td><td class="we">26</td><td class="we">27</td></tr><tr><td class="">28</td><td class="">29</td><td class="">30</td><td class="">31</td><td class=""></td><td class="we"></td><td class="we"></td></tr></table></td>
+    </tr></table>
+    <div class="foot">News updated 2:19 PM<span id="stale"></span><a href="javascript:location.reload()"> &middot; Refresh</a></div>
+  </td>
+  <td class="side"><div class="sec">India and politics</div><div class="item">Parliament Winter Session LIVE: Rijiju says Opposition &#x27;trying to run away from discussion&#x27;, as members protest over tribal rights issues</div><div class="lead"><img src="https://th-i.thgim.com/public/incoming/rnfbc0/article71844172.ece/alternates/LANDSCAPE_1200/NKV-NHRC.jpg" alt=""><div class="lt">NHRC Full Commission sets aside order on children’s participation in Christmas celebrations</div><div class="ls">The Full Commission Bench overturns the December 11 order directing States and Union Territories to ensure that non-Christian children are not compelled to participate in Christmas celebrations without parental consent</div></div><div class="item">Students perform Dhimsa as RTC bus returns to Anakapalli tribal village after a decade</div><div class="item">Home Ministry bars foreigners/OCIs from taking part in anti-government protests</div><div class="item">Supreme Court gets two new judges, reaches full sanctioned strength of 38</div><div class="item">Fisherfolk protest eviction at Mumbai’s CSM fish market over relocation plan</div><div class="sec">World</div><div class="item">U.S. lawmakers pass chip export restrictions aimed at China</div><div class="item">Who is Catherine Pollard, the UN’s interim chief?</div><div class="item">China calls new U.S. chip export restrictions ‘egregious’</div></td>
+</tr></table>
+<script>
+(function () {
+  var BUILT = 1797929345;
+  var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+                "August", "September", "October", "November", "December"];
+  if (document.body.className === "png") { return; }
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function istNow() {
+    var d = new Date();
+    return new Date(d.getTime() + d.getTimezoneOffset() * 60000 + 330 * 60000);
+  }
+  function tick() {
+    var t = istNow();
+    var h = t.getHours();
+    var h12 = h % 12; if (h12 === 0) { h12 = 12; }
+    document.getElementById("clock").innerHTML = h12 + ":" + pad(t.getMinutes()) +
+      " <small>" + (h < 12 ? "AM" : "PM") + "</small>";
+    document.getElementById("date").innerHTML = DAYS[t.getDay()] + ", " + t.getDate() + " " +
+      MONTHS[t.getMonth()] + " " + t.getFullYear();
+    var age = (new Date().getTime() / 1000 - BUILT) / 3600;
+    document.getElementById("stale").innerHTML = age > 3 ? " &middot; data is " + Math.round(age) + " h old" : "";
+  }
+  tick();
+  var wait = (60 - new Date().getSeconds()) * 1000;
+  setTimeout(function () { tick(); setInterval(tick, 60000); }, wait);
+})();
+</script>
+</body>
+</html>
