@@ -29,6 +29,7 @@
   .card p { font-size: 1.05em; }
   ul { margin: 0.1em 0 0.15em; padding-left: 1.1em; }
   li { margin: 0 0 0.12em; }
+  .news ul { list-style-position: inside; padding-left: 0.1em; }
   .news li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .plan { margin: 0.1em 0 0; }
   .ev { margin: 0.1em 0; }
@@ -53,7 +54,7 @@
 {{TODAY}}
 {{UPSC}}
 {{NEWS}}
-<div class="foot">News updated {{UPDATED}} &middot; <span id="stale"></span><a href="javascript:location.reload()">Refresh</a></div>
+<div class="foot">News updated {{UPDATED}}<span id="stale"></span><a href="javascript:location.reload()"> &middot; Refresh</a></div>
 <script>
 (function () {
   var BUILT = {{BUILT}};
@@ -75,7 +76,7 @@
     document.getElementById("date").innerHTML = DAYS[t.getDay()] + ", " + t.getDate() + " " +
       MONTHS[t.getMonth()] + " " + t.getFullYear();
     var age = (new Date().getTime() / 1000 - BUILT) / 3600;
-    document.getElementById("stale").innerHTML = age > 3 ? "Data is " + Math.round(age) + " h old &middot; " : "";
+    document.getElementById("stale").innerHTML = age > 3 ? " &middot; data is " + Math.round(age) + " h old" : "";
   }
   tick();
   var wait = (60 - new Date().getSeconds()) * 1000;
