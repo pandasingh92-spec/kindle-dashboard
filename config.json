@@ -5,9 +5,9 @@
   "timezone": "Asia/Kolkata",
   "refresh_minutes": 15,
   "news": [
-    {"label": "India", "url": "https://www.thehindu.com/news/national/feeder/default.rss", "count": 4},
+    {"label": "India", "url": "https://www.thehindu.com/news/national/feeder/default.rss", "count": 3},
     {"label": "World", "url": "https://www.thehindu.com/news/international/feeder/default.rss", "count": 3},
-    {"label": "Govt (PIB)", "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3", "count": 3,
+    {"label": "Govt (PIB)", "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3", "count": 2,
      "fallback_url": "https://www.thehindu.com/opinion/editorial/feeder/default.rss", "fallback_label": "Editorials"},
     {"label": "Tech", "url": "https://www.thehindu.com/sci-tech/technology/feeder/default.rss", "count": 2}
   ],

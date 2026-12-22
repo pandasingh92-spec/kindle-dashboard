@@ -181,8 +181,8 @@ def render(cfg, upsc, data, calendar, png=False):
                          % (esc(e["when"]), esc(e["title"])) for e in calendar)
     elif calendar is not None:
         today += '<div class="ev">Nothing on your calendar today.</div>'
-    today += '<div class="sub">Study plan</div><ul>%s</ul>' % "".join(
-        "<li>%s</li>" % esc(p) for p in plan)
+    today += '<div class="sub">Study plan</div><p class="plan">%s</p>' % " &middot; ".join(
+        esc(p) for p in plan)
 
     # UPSC card
     doy = now.timetuple().tm_yday + now.year * 366
@@ -211,7 +211,7 @@ def render(cfg, upsc, data, calendar, png=False):
         "{{WEATHER}}": wx,
         "{{TODAY}}": section("Today", today),
         "{{UPSC}}": section("UPSC card", card, "card"),
-        "{{NEWS}}": section("Headlines", news),
+        "{{NEWS}}": section("Headlines", news, "news"),
         "{{UPDATED}}": fmt_time(now),
         "{{BUILT}}": str(int(now.timestamp())),
         "{{TOMORROW}}": esc(w.get("tomorrow", "")),
