@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="{{REFRESH}}">
+<title>Kindle dashboard</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fff; color: #000; }
+  body { font-family: Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.25; padding: 0.6em 0.8em; }
+  @media (min-width: 700px)  { body { font-size: 21px; } }
+  @media (min-width: 1000px) { body { font-size: 29px; } }
+  @media (min-width: 1200px) { body { font-size: 33px; } }
+  table.top { width: 100%; border-collapse: collapse; }
+  table.top td { vertical-align: top; padding: 0; }
+  .clock { font-size: 4.2em; font-weight: bold; line-height: 1; letter-spacing: -0.02em; }
+  .clock small { font-size: 0.35em; font-weight: bold; letter-spacing: 0; }
+  .date { font-size: 1.25em; font-weight: bold; margin-top: 0.15em; }
+  .right { text-align: right; width: 38%; }
+  .temp { font-size: 3em; font-weight: bold; line-height: 1; }
+  .wtext { font-size: 1em; font-weight: bold; }
+  .wsmall { font-size: 0.85em; margin-top: 0.2em; }
+  .sunline { font-size: 0.85em; border-bottom: 3px solid #000; padding: 0.35em 0 0.4em; margin-bottom: 0.4em; }
+  .box { border: 2px solid #000; padding: 0.35em 0.55em 0.45em; margin: 0 0 0.45em; }
+  .box.card { border-width: 4px; }
+  .h { font-size: 0.8em; font-weight: bold; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid #000; padding-bottom: 0.15em; margin-bottom: 0.2em; }
+  .sub { font-weight: bold; margin-top: 0.3em; font-size: 0.9em; }
+  .box p { margin: 0.1em 0 0.2em; }
+  .card p { font-size: 1.05em; }
+  ul { margin: 0.1em 0 0.15em; padding-left: 1.1em; }
+  li { margin: 0 0 0.12em; }
+  .ev { margin: 0.1em 0; }
+  .ev .t { font-weight: bold; }
+  .foot { font-size: 0.75em; text-align: center; margin-top: 0.3em; }
+  .foot a { color: #000; }
+  #stale { font-weight: bold; }
+  /* Image version for an always-on Kindle: the device draws the time itself. */
+  body.png .clock { visibility: hidden; }
+  body.png .foot a, body.png #stale { display: none; }
+</style>
+</head>
+<body class="{{BODYCLASS}}">
+<table class="top"><tr>
+  <td>
+    <div class="clock" id="clock">{{CLOCK}}</div>
+    <div class="date" id="date">{{DATE}}</div>
+  </td>
+  <td class="right">{{WEATHER}}</td>
+</tr></table>
+<div class="sunline">{{CITY}} &middot; {{SUN}} &middot; Tomorrow {{TOMORROW}}</div>
+{{TODAY}}
+{{UPSC}}
+{{NEWS}}
+<div class="foot">News updated {{UPDATED}} &middot; <span id="stale"></span><a href="javascript:location.reload()">Refresh</a></div>
+<script>
+(function () {
+  var BUILT = {{BUILT}};
+  var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+                "August", "September", "October", "November", "December"];
+  if (document.body.className === "png") { return; }
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function istNow() {
+    var d = new Date();
+    return new Date(d.getTime() + d.getTimezoneOffset() * 60000 + 330 * 60000);
+  }
+  function tick() {
+    var t = istNow();
+    var h = t.getHours();
+    var h12 = h % 12; if (h12 === 0) { h12 = 12; }
+    document.getElementById("clock").innerHTML = h12 + ":" + pad(t.getMinutes()) +
+      " <small>" + (h < 12 ? "AM" : "PM") + "</small>";
+    document.getElementById("date").innerHTML = DAYS[t.getDay()] + ", " + t.getDate() + " " +
+      MONTHS[t.getMonth()] + " " + t.getFullYear();
+    var age = (new Date().getTime() / 1000 - BUILT) / 3600;
+    document.getElementById("stale").innerHTML = age > 3 ? "Data is " + Math.round(age) + " h old &middot; " : "";
+  }
+  tick();
+  var wait = (60 - new Date().getSeconds()) * 1000;
+  setTimeout(function () { tick(); setInterval(tick, 60000); }, wait);
+})();
+</script>
+</body>
+</html>
