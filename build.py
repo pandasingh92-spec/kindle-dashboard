@@ -206,7 +206,8 @@ def render(cfg, upsc, data, calendar, png=False):
         "{{REFRESH}}": str(cfg["refresh_minutes"] * 60),
         "{{BODYCLASS}}": "png" if png else "web",
         "{{CITY}}": esc(cfg["city"]),
-        "{{CLOCK}}": fmt_time(now).replace(" AM", " <small>AM</small>").replace(" PM", " <small>PM</small>"),
+        "{{CLOCK}}": ("Updated " + fmt_time(now)) if png else
+                     fmt_time(now).replace(" AM", " <small>AM</small>").replace(" PM", " <small>PM</small>"),
         "{{DATE}}": now.strftime("%A, ") + str(now.day) + now.strftime(" %B %Y"),
         "{{WEATHER}}": wx,
         "{{TODAY}}": section("Today", today),
