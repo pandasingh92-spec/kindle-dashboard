@@ -50,6 +50,13 @@ jobs:
       - name: Make the Kindle images
         run: python render.py
 
+      - name: Keep a copy for checking
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview
+          path: site
+          retention-days: 2
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3

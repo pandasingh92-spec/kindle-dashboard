@@ -95,6 +95,16 @@ def clean(text):
 
 
 def headlines(feed):
+    items = read_feed(feed)
+    if not items and feed.get("fallback_url"):
+        items = read_feed({"label": feed["label"], "url": feed["fallback_url"],
+                           "count": feed.get("count", 3)})
+        if items:
+            feed["label"] = feed.get("fallback_label", feed["label"])
+    return items
+
+
+def read_feed(feed):
     try:
         root = ET.fromstring(get(feed["url"]))
         items = []
@@ -225,8 +235,11 @@ def main():
     data = {
         "now": now,
         "weather": weather(cfg),
-        "news": [(f["label"], headlines(f)) for f in cfg["news"]],
+        "news": [],
     }
+    for f in cfg["news"]:
+        items = headlines(f)  # may switch f["label"] to its fallback label
+        data["news"].append((f["label"], items))
     key = re.sub(r"[^A-Za-z0-9_-]", "", os.environ.get("DASHBOARD_KEY", ""))
     calendar = calendar_today(now)
     if calendar is not None and len(key) < 8:
