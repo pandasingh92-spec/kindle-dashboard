@@ -5,20 +5,9 @@
   "timezone": "Asia/Kolkata",
   "refresh_minutes": 15,
   "news": [
-    {"label": "India", "url": "https://www.thehindu.com/news/national/feeder/default.rss", "count": 3},
-    {"label": "World", "url": "https://www.thehindu.com/news/international/feeder/default.rss", "count": 3},
-    {"label": "Govt (PIB)", "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3", "count": 2,
-     "fallback_url": "https://www.thehindu.com/opinion/editorial/feeder/default.rss", "fallback_label": "Editorials"},
-    {"label": "Tech", "url": "https://www.thehindu.com/sci-tech/technology/feeder/default.rss", "count": 2}
+    {"label": "India and politics", "url": "https://www.thehindu.com/news/national/feeder/default.rss", "count": 6},
+    {"label": "PIB", "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3", "count": 3},
+    {"label": "World", "url": "https://www.thehindu.com/news/international/feeder/default.rss", "count": 3}
   ],
-  "weekly_plan": {
-    "Monday":    ["GS2: Polity and governance", "Newspaper: editorial notes", "Answer writing: 1 question"],
-    "Tuesday":   ["GS3: Economy", "Newspaper: editorial notes", "MCQ practice: 25 questions"],
-    "Wednesday": ["GS1: History and culture", "Newspaper: editorial notes", "Answer writing: 1 question"],
-    "Thursday":  ["GS1/GS3: Geography and environment", "Map practice: 15 minutes", "MCQ practice: 25 questions"],
-    "Friday":    ["GS3/GS2: Science, tech and international relations", "Newspaper: editorial notes", "Answer writing: 1 question"],
-    "Saturday":  ["GS4: Ethics case study", "UP special (UPPSC): 1 hour", "Weekly current affairs revision"],
-    "Sunday":    ["Mock test or full revision", "Review mistakes from the week", "Plan next week"]
-  },
-  "png_sizes": [[600, 800], [758, 1024], [1072, 1448], [1236, 1648]]
+  "png_sizes": [[1448, 1072], [1024, 758], [800, 600]]
 }

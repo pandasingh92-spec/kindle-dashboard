@@ -6,55 +6,75 @@
 <meta http-equiv="refresh" content="{{REFRESH}}">
 <title>Kindle dashboard</title>
 <style>
-  html, body { margin: 0; padding: 0; background: #fff; color: #000; }
-  body { font-family: Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.25; padding: 0.6em 0.8em; }
-  @media (min-width: 700px)  { body { font-size: 21px; } }
-  @media (min-width: 1000px) { body { font-size: 29px; } }
-  @media (min-width: 1200px) { body { font-size: 33px; } }
-  table.top { width: 100%; border-collapse: collapse; }
-  table.top td { vertical-align: top; padding: 0; }
-  .clock { font-size: 4.2em; font-weight: bold; line-height: 1; letter-spacing: -0.02em; }
-  .clock small { font-size: 0.35em; font-weight: bold; letter-spacing: 0; }
-  .date { font-size: 1.25em; font-weight: bold; margin-top: 0.15em; }
-  .right { text-align: right; width: 38%; }
-  .temp { font-size: 3em; font-weight: bold; line-height: 1; }
-  .wtext { font-size: 1em; font-weight: bold; }
-  .wsmall { font-size: 0.85em; margin-top: 0.2em; }
-  .sunline { font-size: 0.85em; border-bottom: 3px solid #000; padding: 0.35em 0 0.4em; margin-bottom: 0.4em; }
-  .box { border: 2px solid #000; padding: 0.35em 0.55em 0.45em; margin: 0 0 0.45em; }
-  .box.card { border-width: 4px; }
-  .h { font-size: 0.8em; font-weight: bold; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid #000; padding-bottom: 0.15em; margin-bottom: 0.2em; }
-  .sub { font-weight: bold; margin-top: 0.3em; font-size: 0.9em; }
-  .box p { margin: 0.1em 0 0.2em; }
-  .card p { font-size: 1.05em; }
-  ul { margin: 0.1em 0 0.15em; padding-left: 1.1em; }
-  li { margin: 0 0 0.12em; }
-  .news ul { list-style-position: inside; padding-left: 0.1em; }
-  .news li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .plan { margin: 0.1em 0 0; }
-  .ev { margin: 0.1em 0; }
-  .ev .t { font-weight: bold; }
-  .foot { font-size: 0.75em; text-align: center; margin-top: 0.3em; }
+  html, body { margin: 0; padding: 0; background: #fff; color: #000; height: 100%; }
+  body { font-family: Helvetica, Arial, sans-serif; font-size: 13px; line-height: 1.22; }
+  @media (min-width: 950px)  { body { font-size: 16px; } }
+  @media (min-width: 1300px) { body { font-size: 22px; } }
+  table.layout { width: 100%; height: 100%; border-collapse: collapse; }
+  table.layout > tbody > tr > td { vertical-align: top; padding: 0.7em 0.9em; }
+  td.main { width: 58%; border-right: 4px solid #000; }
+  td.side { width: 42%; }
+  /* Clock */
+  .clock { font-size: 7.2em; font-weight: bold; line-height: 0.95; letter-spacing: -0.03em; }
+  .clock small { font-size: 0.3em; letter-spacing: 0; }
+  .date { font-size: 1.5em; font-weight: bold; margin: 0.15em 0 0.5em; padding-bottom: 0.35em; border-bottom: 3px solid #000; }
+  /* Weather + calendar side by side */
+  table.pair { width: 100%; border-collapse: collapse; }
+  table.pair td { vertical-align: top; padding: 0; }
+  td.wcell { width: 55%; padding-right: 0.8em !important; }
+  td.ccell { width: 45%; padding-left: 0.8em !important; border-left: 2px solid #000; }
+  .label { font-size: 0.75em; font-weight: bold; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.3em; }
+  table.wx { border-collapse: collapse; width: 100%; }
+  table.wx td { vertical-align: middle; padding: 0 0.3em 0 0; }
+  .wicon svg { width: 3.6em; height: 3.6em; display: block; }
+  .temp { font-size: 3.2em; font-weight: bold; line-height: 1; }
+  .wtext { font-weight: bold; }
+  .wside { font-size: 0.8em; text-align: right; }
+  svg.chart { width: 100%; height: 5.5em; display: block; margin-top: 0.4em; }
+  .pm { font-size: 0.9em; margin-top: 0.3em; }
+  .pmbar { position: relative; height: 0.7em; border: 2px solid #000; margin-top: 0.25em; }
+  .pmfill { height: 100%; background: #000; }
+  .tick { position: absolute; top: -0.25em; width: 2px; height: 1.2em; background: #000; }
+  .month { font-weight: bold; font-size: 1.1em; margin-bottom: 0.2em; }
+  table.cal { width: 100%; border-collapse: collapse; text-align: center; }
+  table.cal th { font-size: 0.75em; padding: 0.15em 0; border-bottom: 2px solid #000; }
+  table.cal td { padding: 0.2em 0; font-size: 1em; }
+  table.cal td.we { color: #555; }
+  table.cal td.today { background: #000; color: #fff; font-weight: bold; }
+  .events { font-size: 0.85em; margin-top: 0.4em; border-top: 2px solid #000; padding-top: 0.3em; }
+  .events div { margin-bottom: 0.15em; }
+  /* News panel */
+  .sec { font-size: 0.75em; font-weight: bold; letter-spacing: 0.1em; text-transform: uppercase; background: #000; color: #fff; padding: 0.2em 0.4em; margin: 0.4em 0 0.3em; }
+  .sec:first-child { margin-top: 0; }
+  .lead { margin-bottom: 0.4em; padding-bottom: 0.4em; border-bottom: 2px solid #000; }
+  .lead img { width: 100%; height: 9em; display: block; object-fit: cover; margin-bottom: 0.3em; }
+  .lt { font-size: 1.15em; font-weight: bold; }
+  .ls { font-size: 0.82em; margin-top: 0.15em; }
+  .item { font-size: 0.92em; padding: 0.22em 0; border-bottom: 1px solid #000; }
+  .foot { font-size: 0.7em; margin-top: 0.5em; }
   .foot a { color: #000; }
-  #stale { font-weight: bold; }
-  /* Image version for an always-on Kindle: the device draws the time itself. */
-  body.png .clock { font-size: 1.3em; font-weight: normal; margin-bottom: 0.3em; }
+  /* Kindle held upright: stack the panels. */
+  @media (max-aspect-ratio: 1/1) {
+    td.main, td.side { display: block; width: auto; border-right: none; }
+    td.main { border-bottom: 4px solid #000; }
+  }
+  body.png .clock { font-size: 2em; font-weight: normal; }
   body.png .foot a, body.png #stale { display: none; }
 </style>
 </head>
 <body class="{{BODYCLASS}}">
-<table class="top"><tr>
-  <td>
+<table class="layout"><tr>
+  <td class="main">
     <div class="clock" id="clock">{{CLOCK}}</div>
     <div class="date" id="date">{{DATE}}</div>
+    <table class="pair"><tr>
+      <td class="wcell"><div class="label">Weather &middot; {{CITY}}</div>{{WEATHER}}</td>
+      <td class="ccell"><div class="label">Calendar</div>{{CALENDAR}}</td>
+    </tr></table>
+    <div class="foot">News updated {{UPDATED}}<span id="stale"></span><a href="javascript:location.reload()"> &middot; Refresh</a></div>
   </td>
-  <td class="right">{{WEATHER}}</td>
+  <td class="side">{{NEWS}}</td>
 </tr></table>
-<div class="sunline">{{CITY}} &middot; {{SUN}} &middot; Tomorrow {{TOMORROW}}</div>
-{{TODAY}}
-{{UPSC}}
-{{NEWS}}
-<div class="foot">News updated {{UPDATED}}<span id="stale"></span><a href="javascript:location.reload()"> &middot; Refresh</a></div>
 <script>
 (function () {
   var BUILT = {{BUILT}};
