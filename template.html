@@ -15,7 +15,7 @@
   td.main { width: 58%; border-right: 4px solid #000; }
   td.side { width: 42%; }
   /* Clock */
-  .clock { font-size: 7.2em; font-weight: bold; line-height: 0.95; letter-spacing: -0.03em; }
+  .clock { font-size: 9em; font-weight: bold; line-height: 0.95; letter-spacing: -0.03em; }
   .clock small { font-size: 0.3em; letter-spacing: 0; }
   .date { font-size: 1.5em; font-weight: bold; margin: 0.15em 0 0.5em; padding-bottom: 0.35em; border-bottom: 3px solid #000; }
   /* Weather + calendar side by side */
@@ -30,15 +30,21 @@
   .temp { font-size: 3.2em; font-weight: bold; line-height: 1; }
   .wtext { font-weight: bold; }
   .wside { font-size: 0.8em; text-align: right; }
-  svg.chart { width: 100%; height: 5.5em; display: block; margin-top: 0.4em; }
+  svg.chart { width: 100%; height: 7em; display: block; margin-top: 0.4em; }
   .pm { font-size: 0.9em; margin-top: 0.3em; }
   .pmbar { position: relative; height: 0.7em; border: 2px solid #000; margin-top: 0.25em; }
   .pmfill { height: 100%; background: #000; }
   .tick { position: absolute; top: -0.25em; width: 2px; height: 1.2em; background: #000; }
+  table.days { width: 100%; border-collapse: collapse; margin-top: 0.6em; border-top: 2px solid #000; }
+  table.days td { width: 25%; text-align: center; padding-top: 0.3em; }
+  table.days svg { width: 2.2em; height: 2.2em; }
+  .dn { font-weight: bold; }
+  .dt { font-size: 0.95em; }
+  .dr { font-size: 0.75em; }
   .month { font-weight: bold; font-size: 1.1em; margin-bottom: 0.2em; }
   table.cal { width: 100%; border-collapse: collapse; text-align: center; }
   table.cal th { font-size: 0.75em; padding: 0.15em 0; border-bottom: 2px solid #000; }
-  table.cal td { padding: 0.2em 0; font-size: 1em; }
+  table.cal td { padding: 0.42em 0; font-size: 1.1em; }
   table.cal td.we { color: #555; }
   table.cal td.today { background: #000; color: #fff; font-weight: bold; }
   .events { font-size: 0.85em; margin-top: 0.4em; border-top: 2px solid #000; padding-top: 0.3em; }
@@ -58,7 +64,7 @@
     td.main, td.side { display: block; width: auto; border-right: none; }
     td.main { border-bottom: 4px solid #000; }
   }
-  body.png .clock { font-size: 2em; font-weight: normal; }
+  body.png .clock { font-size: 3em; }
   body.png .foot a, body.png #stale { display: none; }
 </style>
 </head>

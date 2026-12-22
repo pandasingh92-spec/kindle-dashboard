@@ -94,8 +94,8 @@ def weather(cfg, now):
             "https://api.open-meteo.com/v1/forecast?latitude=%s&longitude=%s"
             "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m"
             "&hourly=temperature_2m,weather_code"
-            "&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max"
-            "&timezone=Asia%%2FKolkata&forecast_days=2" % (lat, lon)))
+            "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max"
+            "&timezone=Asia%%2FKolkata&forecast_days=5" % (lat, lon)))
         c, d, h = w["current"], w["daily"], w["hourly"]
         hours = []
         start = now.strftime("%Y-%m-%dT%H:00")
@@ -110,6 +110,11 @@ def weather(cfg, now):
             "rain": d["precipitation_probability_max"][0],
             "sunrise": d["sunrise"][0][-5:], "sunset": d["sunset"][0][-5:],
             "hours": hours,
+            "days": [{"day": dt.date.fromisoformat(d["time"][i]).strftime("%a"),
+                      "code": d["weather_code"][i], "max": round(d["temperature_2m_max"][i]),
+                      "min": round(d["temperature_2m_min"][i]),
+                      "rain": d["precipitation_probability_max"][i]}
+                     for i in range(1, min(5, len(d["time"])))],
         })
     except Exception as e:
         print("weather failed:", e, file=sys.stderr)
@@ -258,6 +263,12 @@ def render(cfg, data, events, png=False):
                              % (w["pm25"], esc(w["pm25_band"]), pm_bar(w["pm25"])))
     else:
         weather_html = "<p>Weather unavailable right now.</p>"
+
+    if w.get("days"):
+        weather_html += '<table class="days"><tr>%s</tr></table>' % "".join(
+            '<td><div class="dn">%s</div>%s<div class="dt"><b>%s°</b> %s°</div>'
+            '<div class="dr">rain %s%%</div></td>'
+            % (esc(x["day"]), icon(x["code"], 48), x["max"], x["min"], x["rain"]) for x in w["days"])
 
     cal_html = month_grid(now)
     if events:
