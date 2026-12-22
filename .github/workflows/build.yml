@@ -50,12 +50,18 @@ jobs:
       - name: Make the Kindle images
         run: python render.py
 
-      - name: Keep a copy for checking
-        uses: actions/upload-artifact@v4
-        with:
-          name: preview
-          path: site
-          retention-days: 2
+      # Saves the public page's images to a "preview" branch (never the
+      # private calendar page), only when the code changes, so they can be checked.
+      - name: Save a preview for checking
+        if: github.event_name != 'schedule'
+        run: |
+          mkdir /tmp/pv
+          cp site/data.json site/index.html site/*.png /tmp/pv/
+          cd /tmp/pv
+          git init -q -b preview
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898283+github-actions[bot]@users.noreply.github.com" commit -qm "Preview"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" preview
 
       - uses: actions/configure-pages@v5
 
